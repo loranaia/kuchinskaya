@@ -1679,8 +1679,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 (function(){
   var d=document;
   var TG='https://t.me/loranaia';
-  var YM_ID=0; /* ← номер счётчика Яндекс Метрики. Цели: goal_telegram, goal_email, goal_form, goal_pick, goal_open_case, goal_open_format */
-  function goal(n){try{if(YM_ID&&window.ym)ym(YM_ID,'reachGoal',n);}catch(e){}}
+  var YM_ID=114776565; /* ← номер счётчика Яндекс Метрики. Цели: goal_telegram, goal_email, goal_form, goal_pick, goal_open_case, goal_open_format */
+  function goal(n){try{if(YM_ID&&window.ym)ym(YM_ID,'reachGoal',n);}catch(e){}}   window.landingGoal=goal;
   if(YM_ID){
     (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();
     k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js','ym');
@@ -1882,6 +1882,7 @@ function upd(){
   go.disabled=n<Q.length;
 }
 go.onclick=function(){
+  window.landingGoal&&window.landingGoal("check_done");
   var c=calc(),p=Math.round(c.got/TOT*100),r=root.getElementById("res");
   var v=p>=80?"Сайт в хорошей форме. Остались точечные улучшения.":p>=55?"Сайт работает, но теряет часть клиентов на понятных местах.":"Сайт заметно мешает клиентам. Есть что чинить в первую очередь.";
   var u=root.getElementById("url").value.trim();
@@ -1898,13 +1899,13 @@ go.onclick=function(){
   var ti=root.getElementById("ct"),tg=root.getElementById("tg"),ml=root.getElementById("ml");
   var wk=B.map(function(b,i){return{n:b,p:Math.round(c.bm[i][1]/c.bm[i][0]*100)}}).sort(function(a,b){return a.p-b.p}).slice(0,3).map(function(x){return x.n+" ("+x.p+"%)"}).join(", ");
   function mk(){var t="Здравствуйте! Экспресс-проверка сайта пройдена.\nСайт: "+(u||"не указан")+"\nБалл: "+p+" из 100\nСлабые блоки: "+wk+"\nКонтакт для ответа: "+(ti.value.trim()||"напишите сюда")+"\nХочу узнать про аудит.";tg.href="https://t.me/loranaia?text="+encodeURIComponent(t);ml.href="mailto:vasilisiy.v@gmail.com?subject="+encodeURIComponent("Аудит сайта")+"&body="+encodeURIComponent(t);}
-  ti.oninput=mk;mk();
+  ti.oninput=mk;mk();tg.onclick=ml.onclick=function(){window.landingGoal&&window.landingGoal("check_send")};
   root.getElementById("re").onclick=function(){A=[];[].forEach.call(root.querySelectorAll(".opts button"),function(x){x.setAttribute("aria-pressed","false")});r.style.display="none";upd();host.scrollIntoView();};
 };
 function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 
 })();
-(function(){var b=document.getElementById("check-open"),h=document.getElementById("check-app");if(!b||!h)return;b.addEventListener("click",function(){h.hidden=false;b.hidden=true;b.setAttribute("aria-expanded","true");h.scrollIntoView({behavior:"smooth"});});})();
+(function(){var b=document.getElementById("check-open"),h=document.getElementById("check-app");if(!b||!h)return;b.addEventListener("click",function(){window.landingGoal&&window.landingGoal("check_start");h.hidden=false;b.hidden=true;b.setAttribute("aria-expanded","true");h.scrollIntoView({behavior:"smooth"});});})();
 </script>
 </body>
 </html>
