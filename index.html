@@ -1609,7 +1609,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     </div>
     <div class="more3 two">
       <div class="card"><h3>Инструменты</h3><ul class="tools"><li>Яндекс Метрика</li><li>Вебвизор</li><li>Google Analytics</li><li>WordPress</li><li>Битрикс24</li><li>Serpstat</li><li>Google Таблицы</li><li>MS Excel</li><li>Figma</li></ul></div>
-      <div class="card"><h3>Образование</h3><ul class="edu"><li>Бренд-менеджмент<span>University of London / London Business School</span></li><li>Google Digital Marketing &amp; E-commerce Professional Certificate<span>Google</span></li><li>Meta Social Media Marketing Professional Certificate<span>Meta</span></li><li>Соцсети и маркетинг, управление проектами<span>Coursera / Meta</span></li></ul></div>
+      <div class="card"><h3>Обучение и сертификаты</h3><ul class="edu"><li>Brand Management: Aligning Business, Brand and Behaviour<span>University of London / London Business School · Coursera, 2022</span></li><li>Social Media Management<span>Meta · Coursera, 2022</span></li><li>Project Planning: Putting It All Together<span>Google · Coursera, 2022</span></li><li>Google Digital Marketing &amp; E-commerce Professional Certificate<span>Google</span></li><li>Meta Social Media Marketing Professional Certificate<span>Meta</span></li></ul></div>
     </div>
   </div>
 </section>
@@ -1899,9 +1899,9 @@ function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&
 (function(){var b=document.getElementById("check-open"),h=document.getElementById("check-app");if(!b||!h)return;b.addEventListener("click",function(){window.landingGoal&&window.landingGoal("check_start");h.hidden=false;b.hidden=true;b.setAttribute("aria-expanded","true");h.scrollIntoView({behavior:"smooth"});});})();
 (function(){
 function fold(id,label){var s=document.getElementById(id);if(!s)return;var c=s.querySelector('.car,.posts');if(!c)return;
-c.hidden=true;var b=document.createElement('button');b.type='button';b.className='btn btn-line';b.style.marginTop='4px';b.textContent=label;b.setAttribute('aria-expanded','false');
+c.hidden=true;var b=document.createElement('button');b.type='button';b.className='btn btn-line';b.textContent=label;b.setAttribute('aria-expanded','false');
 b.addEventListener('click',function(){c.hidden=false;b.hidden=true;b.setAttribute('aria-expanded','true');try{window.dispatchEvent(new Event('resize'));}catch(e){}});
-c.parentNode.insertBefore(b,c);}
+var m=s.querySelector('.posts-more');if(m){m.insertBefore(b,m.firstChild);}else{c.parentNode.insertBefore(b,c);}}
 fold('formats','Показать все 19 форматов');fold('articles','Показать статьи');
 function openFor(id){var sc=document.getElementById(id),b=sc&&sc.querySelector('button[aria-expanded="false"]');if(b)b.click();}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#formats"],a[href="#articles"]');if(a)openFor(a.getAttribute('href').slice(1));});
