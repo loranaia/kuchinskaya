@@ -547,7 +547,7 @@ body::before{background:
     <a class="logo" href="#top"><svg viewBox="0 0 24 24" fill="none" stroke="#9A7229" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.5 7l17 10M20.5 7l-17 10"/></svg><span><b>Лора Кучинская</b><span>архитектор конверсии</span></span></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Меню</button>
     <nav class="nav" id="nav" aria-label="Основная навигация">
-      <a href="#start">Услуги</a><a href="#cases">Кейсы</a><a href="#method">Как работаю</a><a href="#formats">Все форматы</a><a href="#faq">FAQ</a><a href="#about">Обо мне</a><a href="#articles">Блог</a>
+      <a href="#start">Услуги</a><a href="#cases">Кейсы</a><a href="#method">Как работаю</a><a href="#formats">Все форматы</a><a href="#faq">FAQ</a><a href="#about">Обо мне</a><a href="#articles">Блог</a><a href="#check" style="color:var(--gold-2);font-weight:600">Проверка сайта</a>
       <a class="btn btn-line" href="#contact">Прислать ссылку</a>
     </nav>
   </div>
@@ -569,7 +569,7 @@ body::before{background:
         </form>
         <p class="err" data-err hidden></p>
         <p class="hint">Откроется Telegram с готовым сообщением. Если аудит не нужен — так и скажу.</p>
-        <div class="hero-links"><a class="btn btn-line sm" href="#cases">Смотреть кейсы</a><a class="btn btn-line sm" href="#start">Услуги и цены</a></div>
+        <div class="hero-links"><a class="btn btn-line sm" href="#check">Проверить сайт самому</a><a class="btn btn-line sm" href="#cases">Смотреть кейсы</a><a class="btn btn-line sm" href="#start">Услуги и цены</a></div>
       </div>
       <div class="card hero-art"><svg viewBox="0 0 540 470" role="img" aria-label="Теневой путь клиента: зашёл с рекламы, открыл сайт, закрыл вкладку, ищет вас в поиске, ушёл к конкуренту. До заявки не дошёл.">
         <defs>
@@ -602,6 +602,48 @@ body::before{background:
   </div>
 </section>
 
+<section class="sec" id="check" style="padding-top:48px;padding-bottom:24px"><div class="wrap"><div class="sec-head" style="margin-bottom:24px"><p class="eyebrow">Бесплатно, 5 минут</p><h2>Проверьте сайт сами — <em class="soft">получите балл и список слабых мест</em></h2><p class="lead">18 вопросов о вашем сайте. В конце вы увидите оценку из 100, самые слабые блоки и что исправить в первую очередь. Результат можно отправить мне и получить разбор.</p></div><button class="btn btn-accent" type="button" id="check-open" aria-expanded="false" aria-controls="check-app">Начать проверку</button><div id="check-app" hidden style="margin-top:24px"></div></div></section>
+<template id="check-tpl"><style>:host{display:block;--ok:#2F7D5B;--mid:#9A7229;--bad:#B4493F}
+*,*:before,*:after{box-sizing:border-box}
+.bar{position:sticky;top:71px;z-index:5;background:var(--bg,#FBF7F0);padding:12px 0;border-bottom:1px solid var(--stroke,rgba(60,45,20,.16))}
+.row{display:flex;align-items:center;gap:14px}
+.score{font-size:34px;font-weight:700;min-width:64px;font-variant-numeric:tabular-nums;line-height:1}
+.score small{font-size:15px;color:var(--muted,#5C554A);font-weight:500}
+.track{flex:1;height:10px;background:var(--stroke,rgba(60,45,20,.16));border-radius:6px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--ok);transition:width .35s,background .35s}
+.cnt{font-size:13px;color:var(--muted,#5C554A);margin-top:6px}
+.site{margin:18px 0 4px}
+.site input{width:100%;padding:13px 16px;border:1px solid var(--stroke-2,rgba(60,45,20,.28));border-radius:12px;background:var(--paper,#fff);color:var(--ink,#1E1A15);font:inherit}
+h2{font-family:var(--head,inherit);font-size:22px;line-height:1.25;margin:30px 0 10px;font-weight:600;color:var(--ink,#1E1A15)}
+.q{background:var(--paper,#fff);border:1px solid var(--stroke,rgba(60,45,20,.16));border-radius:16px;padding:14px 18px;margin-bottom:10px}
+.q p{margin:0 0 4px;font-weight:500;color:var(--ink,#1E1A15)}
+.q .h{font-size:14px;color:var(--muted,#5C554A);margin:0 0 10px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts button{flex:1;min-width:88px;padding:10px 12px;border:1px solid var(--stroke-2,rgba(60,45,20,.28));background:transparent;color:var(--ink,#1E1A15);border-radius:999px;font:inherit;cursor:pointer;min-height:44px}
+.opts button:hover{border-color:var(--gold,#9A7229)}
+.opts button[aria-pressed="true"]{background:var(--ink,#1E1A15);color:#fff;border-color:var(--ink,#1E1A15)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold,#9A7229);outline-offset:2px}
+.go,.cta{display:inline-flex;justify-content:center;align-items:center;padding:15px 26px;border:0;border-radius:999px;background:var(--gold,#9A7229);color:var(--gold-ink,#FFF9EE);font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.go{width:100%;margin-top:22px;font-size:17px}
+.go:disabled{opacity:.45;cursor:not-allowed}
+.go:not(:disabled):hover,.cta:hover{background:var(--gold-2,#7D5A1B)}
+#res{display:none}
+.big{display:flex;align-items:baseline;gap:10px;margin:26px 0 4px}
+.big b{font-size:64px;line-height:1;font-weight:700}
+.verdict{font-size:20px;font-weight:600;margin:0 0 6px;color:var(--ink,#1E1A15)}
+.bl{display:grid;grid-template-columns:190px 1fr 44px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.bl .track{height:8px}
+.pb{background:var(--paper,#fff);border:1px solid var(--stroke,rgba(60,45,20,.16));border-left:4px solid var(--bad);border-radius:12px;padding:12px 14px;margin:10px 0}
+.pb.m{border-left-color:var(--mid)}
+.pb b{display:block;margin-bottom:2px;color:var(--ink,#1E1A15)}
+.pb span{color:var(--muted,#5C554A);font-size:14.5px}
+.offer{background:var(--panel,#F6F0E3);border:1px solid var(--gold-line,rgba(154,114,41,.42));border-radius:18px;padding:20px;margin-top:26px}
+.offer p{margin:0 0 12px}
+.ct{display:block;width:100%;margin:0 0 10px;padding:13px 16px;border:1px solid var(--stroke-2,rgba(60,45,20,.28));border-radius:12px;background:var(--paper,#fff);color:var(--ink,#1E1A15);font:inherit}
+.alt{margin-left:12px;color:var(--ink,#1E1A15);font-weight:500}
+.re{background:none;border:0;color:var(--muted,#5C554A);text-decoration:underline;cursor:pointer;font:inherit;margin-top:16px;padding:8px 0}
+@media (max-width:520px){.bl{grid-template-columns:1fr 1fr 40px}}
+@media (prefers-reduced-motion:reduce){.fill{transition:none}}</style><div class="bar"><div class="row"><div class="score" id="sc">0<small> / 100</small></div><div class="track"><div class="fill" id="fl"></div></div></div><div class="cnt" id="cnt">Отвечено 0 из 18</div></div><div class="site"><input id="url" type="text" placeholder="Адрес вашего сайта (необязательно)" aria-label="Адрес сайта"></div><div id="qs"></div><button class="go" id="go" disabled>Показать результат</button><section id="res" aria-live="polite"></section></template>
 <section class="sec" id="problem" style="padding-top:48px;padding-bottom:0">
   <div class="wrap">
     <div class="sec-head" style="margin-bottom:24px">
@@ -1784,6 +1826,85 @@ body::before{background:
     io.observe(d.getElementById('top')); io.observe(d.getElementById('contact'));
   }
 })();
+</script>
+<script>
+(function(){var host=document.getElementById("check-app"),tpl=document.getElementById("check-tpl"),root=host.attachShadow({mode:"open"});root.appendChild(tpl.content.cloneNode(true));
+
+var B=["Первый экран","Навигация и структура","Предложение и тексты","Доверие","Заявка или покупка","Телефон и скорость"];
+var Q=[
+[0,2,"За 5 секунд понятно, что вы предлагаете и для кого","Покажите страницу незнакомому человеку на 5 секунд и спросите, чем вы занимаетесь.","Перепишите первый заголовок по схеме: что вы даёте, кому и какой результат."],
+[0,2,"Главное действие видно сразу: кнопка заказа, заявки или звонка","Одна заметная кнопка на первом экране, в том числе на телефоне.","Оставьте на первом экране одну кнопку с глаголом: «Заказать расчёт», «Записаться», «Купить»."],
+[0,1,"Первый экран не перегружен: нет каруселей и всплывающих окон поверх контента","Автопрокрутка баннеров и окна при входе отвлекают от главного.","Уберите автопрокрутку и лишние окна. Достаточно заголовка, подзаголовка и одной кнопки."],
+[1,1,"Меню короткое: до 6-7 пунктов, названия понятны без пояснений","Названия вроде «Решения» или «Продукты» ничего не говорят клиенту.","Назовите разделы так, как клиент ищет их сам: «Цены», «Доставка», «Контакты»."],
+[1,2,"Цены, условия и контакты можно найти за 2-3 клика","Попросите знакомого найти стоимость и понаблюдайте, где он запнётся.","Вынесите цены, условия и контакты в меню или на главную."],
+[1,1,"На каждой странице понятно, где вы находитесь и как вернуться","Есть хлебные крошки, логотип ведёт на главную, меню не пропадает.","Добавьте хлебные крошки и закрепите шапку с логотипом и меню."],
+[2,2,"Тексты написаны про задачи и выгоды клиента, а не про компанию","Если в заголовках «мы», «наша компания», «более 10 лет», это тревожный знак.","Перепишите ключевые блоки: сначала проблема клиента и результат, потом ваши достоинства."],
+[2,2,"Цены или хотя бы ориентиры по стоимости показаны","Клиент без цены часто уходит к тому, у кого она есть.","Покажите цены «от» или пример типового заказа с итоговой суммой."],
+[2,1,"Есть ответы на частые вопросы: сроки, оплата, гарантии","Ответы снимают сомнения до звонка и сокращают количество однотипных вопросов.","Соберите 6-8 самых частых вопросов клиентов и ответьте на них на странице."],
+[3,2,"Есть реальные отзывы, кейсы или примеры работ с именами и деталями","Безымянные отзывы без фото и подробностей воспринимаются как выдуманные.","Добавьте 3-5 отзывов с именем, задачей и результатом и ссылки на источник, где это можно проверить."],
+[3,1,"Контакты и реквизиты на виду: адрес, телефон, юрлицо","Телефон кликабелен, режим работы совпадает с картами и соцсетями.","Добавьте телефон в шапку и блок с реквизитами и режимом работы в подвал."],
+[3,2,"Отзывы на внешних площадках не противоречат сайту, на негатив отвечают","Поищите название компании в поиске и на картах, как это сделает клиент.","Отвечайте на негатив публично и по делу в течение суток и собирайте свежие положительные отзывы."],
+[4,2,"Форма заявки короткая: имя и телефон, остальное необязательно","Каждое лишнее поле снижает число отправленных заявок.","Оставьте в форме два-три поля, остальное уточните по телефону."],
+[4,2,"Для заказа или заявки не нужна обязательная регистрация","Регистрация до первой покупки отсекает заметную долю клиентов.","Разрешите оформление как гость, а регистрацию предложите после покупки."],
+[4,1,"После отправки заявки клиент видит подтверждение и знает, что будет дальше","Пустая страница или тишина после формы вызывают сомнение, дошла ли заявка.","Покажите сообщение: что получено, когда ответите и по какому каналу."],
+[5,2,"Страницы открываются быстро на мобильном интернете (до 3 секунд)","Проверьте с телефона вне Wi-Fi.","Сожмите изображения, включите ленивую загрузку и уберите лишние скрипты и виджеты."],
+[5,1,"Удобно пользоваться с телефона: крупные кнопки, читаемый текст","Большая часть трафика приходит со смартфонов.","Сделайте кнопки не меньше 44 пикселей и основной текст не меньше 16."],
+[5,1,"Есть быстрая связь: звонок или мессенджер на каждой странице","Клиент может задать вопрос, не покидая сайт.","Добавьте кнопки звонка и мессенджера, видимые на каждой странице."]
+];
+var A=[],qs=root.getElementById("qs"),go=root.getElementById("go"),TOT=0;
+Q.forEach(function(q){TOT+=q[1]*2});
+var lab=[["Да",2],["Частично",1],["Нет",0]];
+var cur=-1;
+Q.forEach(function(q,i){
+  if(q[0]!==cur){cur=q[0];var h=document.createElement("h2");h.textContent=B[cur];qs.appendChild(h);}
+  var d=document.createElement("div");d.className="q";
+  d.innerHTML="<p></p><div class='h'></div><div class='opts'></div>";
+  d.children[0].textContent=q[2];d.children[1].textContent=q[3];
+  lab.forEach(function(l){
+    var b=document.createElement("button");b.type="button";b.textContent=l[0];b.setAttribute("aria-pressed","false");
+    b.onclick=function(){A[i]=l[1];[].forEach.call(d.querySelectorAll("button"),function(x){x.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed","true");upd();};
+    d.children[2].appendChild(b);
+  });
+  qs.appendChild(d);
+});
+function calc(){
+  var got=0,bm=B.map(function(){return[0,0]});
+  Q.forEach(function(q,i){if(A[i]===undefined)return;got+=q[1]*A[i];bm[q[0]][0]+=q[1]*2;bm[q[0]][1]+=q[1]*A[i];});
+  return{got:got,bm:bm};
+}
+function col(p){return p>=75?"var(--ok)":p>=45?"var(--mid)":"var(--bad)"}
+function upd(){
+  var n=A.filter(function(x){return x!==undefined}).length,c=calc();
+  var p=Math.round(c.got/TOT*100);
+  root.getElementById("sc").innerHTML=p+"<small> / 100</small>";
+  var f=root.getElementById("fl");f.style.width=p+"%";f.style.background=col(p);
+  root.getElementById("cnt").textContent="Отвечено "+n+" из "+Q.length+(n<Q.length?". Балл считается сразу по ответам.":"");
+  go.disabled=n<Q.length;
+}
+go.onclick=function(){
+  var c=calc(),p=Math.round(c.got/TOT*100),r=root.getElementById("res");
+  var v=p>=80?"Сайт в хорошей форме. Остались точечные улучшения.":p>=55?"Сайт работает, но теряет часть клиентов на понятных местах.":"Сайт заметно мешает клиентам. Есть что чинить в первую очередь.";
+  var u=root.getElementById("url").value.trim();
+  var h="<div class='big'><b style='color:"+col(p)+"'>"+p+"</b><span>из 100"+(u?" · "+esc(u):"")+"</span></div><p class='verdict'>"+v+"</p><h2>Оценка по блокам</h2>";
+  var wi=0,wp=101;
+  B.forEach(function(b,i){var m=c.bm[i],bp=Math.round(m[1]/m[0]*100);if(bp<wp){wp=bp;wi=i}h+="<div class='bl'><span>"+b+"</span><div class='track'><div class='fill' style='width:"+bp+"%;background:"+col(bp)+"'></div></div><span>"+bp+"%</span></div>";});
+  var pr=[];Q.forEach(function(q,i){var loss=q[1]*(2-A[i]);if(loss>0)pr.push({l:loss,q:q,a:A[i]});});
+  pr.sort(function(a,b){return b.l-a.l});
+  h+="<h2>"+(pr.length?"Что исправить в первую очередь":"Слабых мест не найдено")+"</h2>";
+  pr.slice(0,5).forEach(function(x){h+="<div class='pb"+(x.a==1?" m":"")+"'><b>"+esc(x.q[2])+"</b><span>"+esc(x.q[4])+"</span></div>";});
+  var weak=wp<100?"Слабее всего у вас блок «"+B[wi]+"». С него я бы и начала аудит. ":"";
+  h+="<div class='offer'><p><b>Хотите точный разбор вашего сайта?</b><br>"+weak+"Это быстрая самооценка, и владелец сайта часто не замечает того, что видит новый посетитель. В экспресс-аудите я пройду путь клиента на вашем сайте сама, найду места, где он уходит, и дам список правок по приоритету.</p><input id='ct' class='ct' type='text' placeholder='Ваш Telegram или телефон' aria-label='Ваш контакт'><a class='cta' id='tg' href='#' target='_blank' rel='noopener'>Отправить результат в Telegram</a><a class='alt' id='ml' href='#'>или на почту</a></div><button class='re' id='re'>Пройти заново</button>";
+  r.innerHTML=h;r.style.display="block";r.scrollIntoView({behavior:"smooth"});
+  var ti=root.getElementById("ct"),tg=root.getElementById("tg"),ml=root.getElementById("ml");
+  var wk=B.map(function(b,i){return{n:b,p:Math.round(c.bm[i][1]/c.bm[i][0]*100)}}).sort(function(a,b){return a.p-b.p}).slice(0,3).map(function(x){return x.n+" ("+x.p+"%)"}).join(", ");
+  function mk(){var t="Здравствуйте! Экспресс-проверка сайта пройдена.\nСайт: "+(u||"не указан")+"\nБалл: "+p+" из 100\nСлабые блоки: "+wk+"\nКонтакт для ответа: "+(ti.value.trim()||"напишите сюда")+"\nХочу узнать про аудит.";tg.href="https://t.me/loranaia?text="+encodeURIComponent(t);ml.href="mailto:vasilisiy.v@gmail.com?subject="+encodeURIComponent("Аудит сайта")+"&body="+encodeURIComponent(t);}
+  ti.oninput=mk;mk();
+  root.getElementById("re").onclick=function(){A=[];[].forEach.call(root.querySelectorAll(".opts button"),function(x){x.setAttribute("aria-pressed","false")});r.style.display="none";upd();host.scrollIntoView();};
+};
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+})();
+(function(){var b=document.getElementById("check-open"),h=document.getElementById("check-app");if(!b||!h)return;b.addEventListener("click",function(){h.hidden=false;b.hidden=true;b.setAttribute("aria-expanded","true");h.scrollIntoView({behavior:"smooth"});});})();
 </script>
 </body>
 </html>
